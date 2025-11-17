@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎉 Happy Birthday Oishi 🎉</title>
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎉 Happy Birthday Oishi 🎉</h1>
+
+      <p class="wish">
+        Happy Birthday Oishi! Wishing you a day, and a year ahead, filled with
+        immense joy, laughter, and beautiful surprises. Keep shining! 💖
+      </p>
+
+      <div class="image-container">
+        <!-- The slideshow will start cycling from this image -->
+        <img
+          src="best.jpg"
+          alt="Oishi"
+          id="slideshow"
+          onerror="this.onerror=null;this.src='https://placehold.co/250x250/ffb3cc/ff4da6?text=Image';"
+        />
+      </div>
+
+      <div class="button-container">
+        <button id="celebrateButton" onclick="celebrate()">Click Me 🎁</button>
+        <button id="musicButton" onclick="toggleMusic()">🎵 Music Off</button>
+      </div>
+    </div>
+
+    <!-- Canvas for Fireworks -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- Audio element for music (Ensure 'song.mp3' exists in your directory) -->
+    <audio id="music" src="song.mp3" preload="auto"></audio>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+  </body>
+</html>

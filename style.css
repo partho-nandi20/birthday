@@ -1,0 +1,203 @@
+/* Universal styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif; 
+}
+
+body {
+  /* Soft background gradient */
+  background: linear-gradient(135deg, #ffe6f0, #d0f0ff); 
+  overflow-x: hidden;
+  text-align: center;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 90%; 
+  max-width: 800px;
+  /* Glassmorphism base */
+  background: rgba(255, 255, 255, 0.5); 
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  margin: 20px auto; 
+  z-index: 20; 
+}
+
+h1 {
+  color: #ff4da6; 
+  font-size: 2.5em;
+  margin: 10px 0 15px;
+  animation: glow 2s infinite alternate; 
+}
+
+/* Title Glow Animation */
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff99cc; }
+  to { text-shadow: 0 0 20px #ff80bf, 0 0 40px #ff3385; }
+}
+
+/* Glassmorphism Effect for Wish */
+.wish {
+  font-size: 1.2em;
+  color: #444;
+  margin: 10px auto 25px;
+  padding: 15px 25px;
+  max-width: 90%;
+  
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px); /* Blur effect */
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.image-container {
+  margin: 20px auto;
+  width: 280px; 
+  height: 280px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(255, 77, 166, 0.6);
+  animation: float 4s ease-in-out infinite;
+  border: 5px solid #fff;
+}
+
+/* Image Float Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 1s ease-in-out; /* Crucial for the slideshow fade effect */
+}
+
+/* Button Styling */
+.button-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+button {
+  background: linear-gradient(90deg, #ff66b3, #ffb3cc);
+  border: none;
+  border-radius: 25px;
+  padding: 12px 25px;
+  color: white;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  min-width: 140px; 
+  box-shadow: 0 4px 10px rgba(255, 77, 166, 0.4);
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #ff4da6, #ff80bf);
+  box-shadow: 0 6px 15px rgba(255, 77, 166, 0.6);
+}
+
+/* Balloon Styling */
+.balloon {
+  position: fixed; 
+  bottom: -100px;
+  width: 40px;
+  height: 50px;
+  border-radius: 50%;
+  /* Background color set by JS for variety */
+  animation: rise 6s linear infinite;
+  opacity: 0.8;
+  z-index: 10; 
+  pointer-events: none;
+}
+
+/* Balloon Rise Animation */
+@keyframes rise {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } 
+}
+
+/* Fireworks and Confetti Container */
+canvas#fireworks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Confetti Styling */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 8px;
+  height: 12px;
+  opacity: 0;
+  transform-origin: center center;
+  animation: fall 3s linear forwards;
+  border-radius: 2px;
+  z-index: 998;
+  pointer-events: none;
+}
+
+/* Confetti Fall Animation */
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2em; 
+  }
+  .wish {
+    font-size: 1em; 
+    padding: 12px 18px;
+    margin: 15px auto;
+  }
+  .image-container {
+    width: 250px;
+    height: 250px;
+  }
+  .button-container button {
+    font-size: 0.9em;
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8em;
+  }
+  .image-container {
+    width: 200px;
+    height: 200px;
+  }
+  .button-container {
+    flex-direction: column; 
+    align-items: center;
+  }
+  .button-container button {
+    width: 80%; 
+    max-width: 200px;
+  }
+}
